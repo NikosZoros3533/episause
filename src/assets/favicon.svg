@@ -1,0 +1,20 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+>
+  <!-- Black circular background -->
+  <circle cx="50" cy="50" r="50" fill="black" />
+
+  <!-- Red letter E -->
+  <text
+    x="50"
+    y="65"
+    text-anchor="middle"
+    font-size="70"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="700"
+    fill="red"
+  >
+    E
+  </text>
+</svg>
