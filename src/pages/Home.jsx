@@ -12,6 +12,7 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [checkedShows, setCheckedShows] = useState([]);
   const [episodes, setEpisodes] = useState([]);
+  const [error, setError] = useState("");
 
   console.log(`Shows ${shows.length}`);
   console.log(`Search Term: ${searchTerm}`);
@@ -81,38 +82,87 @@ console.log(episodes);
   }, [searchTerm]);
 
   return (
-    <div className="min-h-screen">
-      <SearchInput
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900">
+      {/* Header */}
+      <header className="bg-gray-900/80 backdrop-blur-md border-b border-gray-700 shadow-lg sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Episode Finder
+          </h1>
+        </div>
+      </header>
+
+      {/* Search Section */}
+      <div className="container mx-auto">
+        <SearchInput
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
+      {/* Shows Grid */}
       {shows && shows.length > 0 && (
-        <div className="flex flex-wrap  gap-4 p-4 h-92 border-b border-x overflow-y-auto bg-zinc-800">
-          {shows.map((show) => (
-            <ShowCard
-              key={show?.show.id}
-              id={show?.show.id}
-              title={show?.show.name}
-              imageUrl={show?.show?.image?.medium}
-              handleCheck={handleCheckShow}
-              checked={checkedShows.some((s) => s.id === show?.show.id)}
-            />
-          ))}
+        <div className="container mx-auto px-6 mb-8">
+          <div className="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 shadow-2xl">
+            <h2 className="text-xl font-semibold text-gray-200 mb-4">
+              Search Results ({shows.length} shows)
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+              {shows.map((show) => (
+                <ShowCard
+                  key={show?.show.id}
+                  id={show?.show.id}
+                  title={show?.show.name}
+                  imageUrl={show?.show?.image?.medium}
+                  handleCheck={handleCheckShow}
+                  checked={checkedShows.some((s) => s.id === show?.show.id)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       )}
-      <div className="ml-4">
-        <span className="text-blue-600">{checkedShows.length}</span> shows
-        checked
+
+      {/* Selected Shows Counter and Actions */}
+      <div className="container mx-auto px-6 mb-8">
+        <div className="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 shadow-xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="bg-blue-600 rounded-full w-12 h-12 flex items-center justify-center">
+                <span className="text-2xl font-bold text-white">{checkedShows.length}</span>
+              </div>
+              <div>
+                <p className="text-lg font-semibold text-gray-200">
+                  {checkedShows.length === 0 ? 'No shows selected' : 
+                   checkedShows.length === 1 ? '1 show selected' : 
+                   `${checkedShows.length} shows selected`}
+                </p>
+                {checkedShows.length > 0 && (
+                  <p className="text-sm text-gray-400">
+                    {checkedShows.map((show) => show.title).join(', ')}
+                  </p>
+                )}
+              </div>
+            </div>
+            
+            <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+              <button
+                className="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-cyan-700 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
+                disabled={checkedShows.length === 0}
+                onClick={findEpisodesForCheckedShows}
+              >
+                Get Episodes
+              </button>
+              <button 
+                onClick={() => setEpisodes([])}
+                className="flex-1 sm:flex-none px-6 py-3 bg-gray-700 text-white font-semibold rounded-xl hover:bg-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                Clear Episodes
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div>{checkedShows.map((show) => `${show.title}:${show.id}`).join(", ")}</div>
-      <button
-        className="m-4 p-2 bg-blue-600 text-white rounded cursor-pointer hover:bg-blue-700 disabled:opacity-50"
-        disabled={checkedShows.length === 0}
-        onClick={findEpisodesForCheckedShows}
-      >
-        Get Episodes for Checked Shows
-      </button>
-      <button onClick={() => setEpisodes([])}>Clear Episodes</button>
     </div>
   );
 }
