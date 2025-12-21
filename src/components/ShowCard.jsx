@@ -21,15 +21,15 @@ export default function ShowCard({
           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 00-1.414-1.414L8 11.172 4.707 7.879a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8z" clipRule="evenodd" />
         </svg>
       </div>
-      <div className="aspect-[2/3] overflow-hidden rounded-lg shadow-lg peer-checked:ring-4 peer-checked:ring-blue-500 transition-all duration-300 group-hover:shadow-2xl group-hover:scale-105">
+      <div className="aspect-2/3 overflow-hidden rounded-lg shadow-lg peer-checked:ring-4 peer-checked:ring-blue-500 transition-all duration-300 group-hover:shadow-2xl">
         <img
           src={imageUrl}
-          className="object-cover object-top w-full h-full transition-transform duration-300 group-hover:scale-110"
+          className="object-cover object-top w-full h-full"
           alt={title}
           loading="lazy"
         />
       </div>
-      <h2 className="mt-3 text-center text-base font-bold text-gray-200 truncate w-full px-1 group-hover:text-blue-400 transition-colors duration-300">{title}</h2>
+      <h2 className="mt-3 text-center text-base font-bold text-gray-200 truncate w-full px-1 group-hover:text-blue-400 transition-colors duration-100">{title}</h2>
     </label>
   );
 }

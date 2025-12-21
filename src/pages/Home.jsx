@@ -54,7 +54,6 @@ export default function Home() {
             season: episode?.season,
             number: episode?.number,
             showTitle: episode?._links?.show?.name,
-
           }));
           setEpisodes((prevEpisodes) => [...prevEpisodes, ...finalEpisodes]);
         })
@@ -66,7 +65,7 @@ export default function Home() {
         });
     });
   }
-console.log(episodes);
+  console.log(episodes);
 
   useEffect(() => {
     if (searchTerm.length >= 2) {
@@ -82,11 +81,11 @@ console.log(episodes);
   }, [searchTerm]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900">
+    <div className="min-h-screen bg-linear-to-br from-gray-900 via-gray-800 to-blue-900">
       {/* Header */}
       <header className="bg-gray-900/80 backdrop-blur-md border-b border-gray-700 shadow-lg sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold bg-linear-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Episode Finder
           </h1>
         </div>
@@ -127,33 +126,42 @@ console.log(episodes);
       <div className="container mx-auto px-6 mb-8">
         <div className="bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 shadow-xl">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 justify-evenly">
               <div className="bg-blue-600 rounded-full w-12 h-12 flex items-center justify-center">
-                <span className="text-2xl font-bold text-white">{checkedShows.length}</span>
+                <span className="text-2xl font-bold text-white">
+                  {checkedShows.length}
+                </span>
               </div>
               <div>
                 <p className="text-lg font-semibold text-gray-200">
-                  {checkedShows.length === 0 ? 'No shows selected' : 
-                   checkedShows.length === 1 ? '1 show selected' : 
-                   `${checkedShows.length} shows selected`}
+                  {checkedShows.length === 0
+                    ? "No shows selected"
+                    : checkedShows.length === 1
+                    ? "1 show selected"
+                    : `${checkedShows.length} shows selected`}
                 </p>
                 {checkedShows.length > 0 && (
                   <p className="text-sm text-gray-400">
-                    {checkedShows.map((show) => show.title).join(', ')}
+                    {checkedShows.map((show) => show.title).join(", ")}
                   </p>
                 )}
               </div>
+              <input
+                type="text"
+                className="rounded-xl border-2 border-gray-600 px-2 shadow-lg h-10 bg-gray-800/80 text-white placeholder:text-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 backdrop-blur-sm"
+                placeholder="Set the mood..."
+              />
             </div>
-            
+
             <div className="flex flex-wrap gap-3 w-full sm:w-auto">
               <button
-                className="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-cyan-700 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
+                className="flex-1 sm:flex-none px-6 py-3 bg-linear-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-cyan-700 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
                 disabled={checkedShows.length === 0}
                 onClick={findEpisodesForCheckedShows}
               >
                 Get Episodes
               </button>
-              <button 
+              <button
                 onClick={() => setEpisodes([])}
                 className="flex-1 sm:flex-none px-6 py-3 bg-gray-700 text-white font-semibold rounded-xl hover:bg-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
               >
