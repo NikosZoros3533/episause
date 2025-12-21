@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import SearchInput from "../components/SearchInput";
 import ShowCard from "../components/ShowCard";
 import { debounce, fetchShow } from "../lib/fetchfunctions";
@@ -7,10 +7,13 @@ export default function Home() {
   const [shows, setShows] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [checkedShows, setCheckedShows] = useState([]);
- 
-  console.log(checkedShows);
-  
 
+  console.log(`Shows ${shows.length}`);
+  console.log(`Search Term: ${searchTerm}`);
+  console.log(`Checked Shows: ${checkedShows}`);
+  
+  
+  
   function handleCheckShow(showId) {
     setCheckedShows((prevCheckedShows) => {
       if (prevCheckedShows.includes(showId)) {
@@ -20,29 +23,41 @@ export default function Home() {
       }
     });
   }
+
+  // Debounced fetch logic
+  const debouncedFetch = useRef(
+    debounce(async (term) => {
+      try {
+        const data = await fetchShow(term);
+        setShows(data);
+      } catch (err) {
+        setError("Failed to fetch shows. Please try again.");
+        setShows([]);
+      }
+    }, 400)
+  );
+
   useEffect(() => {
-    if (searchTerm) {
-      fetchShow(searchTerm).then((data) => setShows(data));
+    if (searchTerm.length >= 2) {
+      debouncedFetch.current(searchTerm);
+    } else {
+      debouncedFetch.current.cancel?.();
+      setShows([]);
     }
+    // Cancel debounce on unmount
+    return () => {
+      debouncedFetch.current.cancel && debouncedFetch.current.cancel();
+    };
   }, [searchTerm]);
 
   return (
     <div className="min-h-screen">
-      {/* <SearchInput /> */}
-      <input
-        type="text"
+      <SearchInput
         value={searchTerm}
-        onChange={(e) => {
-          setSearchTerm(e.target.value);
-        }}
-        placeholder="Search shows..."
-        className="w-full p-2 border border-gray-300 rounded-md mt-4"
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
-      {shows && shows.length === 0 && (
-        <p className="p-4 text-blue-100">No shows found. Try another search.</p>
-      )}
       {shows && shows.length > 0 && (
-        <div className="flex flex-wrap items-start gap-4 p-4 h-92 border overflow-y-auto">
+        <div className="flex flex-wrap  gap-4 p-4 h-92 border-b border-x overflow-y-auto">
           {shows.map((show) => (
             <ShowCard
               key={show?.show.id}
@@ -55,6 +70,8 @@ export default function Home() {
           ))}
         </div>
       )}
+      <div>{checkedShows.length} shows checked</div>
+      <div>{checkedShows.join(", ")}</div>
     </div>
   );
 }

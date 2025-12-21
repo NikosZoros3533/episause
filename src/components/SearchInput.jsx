@@ -1,4 +1,4 @@
-export default function SearchInput() {
+export default function SearchInput({value,onChange}) {
   return (
     <div className="mx-auto max-w-xs p-4">
       <div>
@@ -8,6 +8,10 @@ export default function SearchInput() {
             id="example9"
             className="block w-full rounded-md border-gray-300 px-10 shadow-sm h-10 bg-gray-600 text-white"
             placeholder="Quick search..."
+            value={value}
+            onChange={onChange}
+            autoComplete="off"
+            
           />
           <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center px-2.5">
             <svg
